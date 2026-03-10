@@ -1,0 +1,21 @@
+name: StarTemps
+version: '1.0'
+main: me.mercy.starTemps.StarTemps
+api-version: '1.21'
+description: A nice temperature plugin for immersive gameplay.
+author: NoMercyPeace (ds)
+
+softdepend: [PlaceholderAPI]
+
+commands:
+  startemps:
+    aliases: [temp,temperature]
+    permission: startemps
+
+permissions:
+  startemps:
+    description: Allows the user to use the /startemps command.
+    default: op
+  startemps.reload:
+    description: Allows the user to reload the plugin's configuration files.
+    default: op

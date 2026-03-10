@@ -1,0 +1,8 @@
+Commands:
+  Help:
+    - "[<blue>StarTemps<white>] Heres a list of the current commads that the plugin has:"
+    - "/temp reload"
+    - "└ usage: /temp reload"
+    - "└ explanation: it reloads all of the files"
+  Reload: "[<blue>StarTemps<white>] Reloaded all of the files"
+  NoPerm: "[<blue>StarTemps<white>] <red>You don't have permission to do that!"

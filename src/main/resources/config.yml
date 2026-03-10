@@ -1,0 +1,321 @@
+#
+# Placeholders:
+# Config:
+# {temp} - Player's current temperature
+# {biome} - Player's current biome
+# {target} - Player's target temperature
+# {color} - Color based on current temperature
+# {arrow} - Arrow indicating if temperature is rising or falling
+# PlaceholderAPI:
+# %startemps_temp% - Player's current temperature
+# %startemps_target% - Player's target temperature
+# %startemps_arrow% - Arrow indicating if temperature is rising or falling
+#
+Settings:
+  DoActionBar: true
+  # Radius in which blocks affect the player's temperature
+  BlockNearbyRadius: 2
+  # Maximum and minimum temperature
+  MaxTemp: 60
+  MinTemp: -30
+  # When negative effects start applying
+  MaxTempEffect: 35
+  MinTempEffect: -5
+  # Ticks between each temperature update
+  # (warning: change this only if you know what you're doing)
+  TemperatureUpdate: 100
+  # ActionBar format, use MiniMessage for colors
+  ActionBarFormat: "<yellow>🌡</yellow> <{color}>{temp}°C</{color}> {arrow} | <aqua>{biome}</aqua> ({target}°C)"
+  # ActionBar colors based on temperature
+  TemperatureColors:
+    1:
+      threshold: -5
+      color: "#00FFFF"
+    2:
+      threshold: 0
+      color: "#00AAFF"
+    3:
+      threshold: 15
+      color: "#00FF00"
+    4:
+      threshold: 30
+      color: "#FFAA00"
+    5:
+      threshold: 40
+      color: "#FF0000"
+
+TempInfluencers:
+
+  # =========================
+  # BIOMES
+  # =========================
+  Biomes:
+
+    # TEMPERATE
+    PLAINS:
+      BaseTemperature: 22
+      TemperatureExcursion: 0.6
+    FOREST:
+      BaseTemperature: 21
+      TemperatureExcursion: 0.5
+    FLOWER_FOREST:
+      BaseTemperature: 22
+      TemperatureExcursion: 0.5
+    BIRCH_FOREST:
+      BaseTemperature: 20
+      TemperatureExcursion: 0.4
+    DARK_FOREST:
+      BaseTemperature: 19
+      TemperatureExcursion: 0.5
+    MEADOW:
+      BaseTemperature: 21
+      TemperatureExcursion: 0.6
+    SUNFLOWER_PLAINS:
+      BaseTemperature: 23
+      TemperatureExcursion: 0.7
+    CHERRY_GROVE:
+      BaseTemperature: 20
+      TemperatureExcursion: 0.5
+
+    # HOT
+    DESERT:
+      BaseTemperature: 35
+      TemperatureExcursion: 1.0
+    SAVANNA:
+      BaseTemperature: 30
+      TemperatureExcursion: 0.8
+    SAVANNA_PLATEAU:
+      BaseTemperature: 28
+      TemperatureExcursion: 0.7
+    WINDSWEPT_SAVANNA:
+      BaseTemperature: 29
+      TemperatureExcursion: 0.8
+    BADLANDS:
+      BaseTemperature: 32
+      TemperatureExcursion: 0.9
+    ERODED_BADLANDS:
+      BaseTemperature: 30
+      TemperatureExcursion: 0.9
+    WOODED_BADLANDS:
+      BaseTemperature: 28
+      TemperatureExcursion: 0.8
+    JUNGLE:
+      BaseTemperature: 30
+      TemperatureExcursion: 0.5
+    SPARSE_JUNGLE:
+      BaseTemperature: 28
+      TemperatureExcursion: 0.5
+    BAMBOO_JUNGLE:
+      BaseTemperature: 29
+      TemperatureExcursion: 0.5
+    MANGROVE_SWAMP:
+      BaseTemperature: 27
+      TemperatureExcursion: 0.4
+
+    # COLD
+    TAIGA:
+      BaseTemperature: 5
+      TemperatureExcursion: 0.6
+    SNOWY_TAIGA:
+      BaseTemperature: -2
+      TemperatureExcursion: 0.5
+    SNOWY_PLAINS:
+      BaseTemperature: 0
+      TemperatureExcursion: 0.6
+    ICE_SPIKES:
+      BaseTemperature: -10
+      TemperatureExcursion: 0.4
+    FROZEN_PEAKS:
+      BaseTemperature: -15
+      TemperatureExcursion: 0.4
+    JAGGED_PEAKS:
+      BaseTemperature: -8
+      TemperatureExcursion: 0.5
+    GROVE:
+      BaseTemperature: -5
+      TemperatureExcursion: 0.5
+    FROZEN_RIVER:
+      BaseTemperature: -2
+      TemperatureExcursion: 0.4
+    SNOWY_SLOPES:
+      BaseTemperature: -7
+      TemperatureExcursion: 0.5
+    OLD_GROWTH_PINE_TAIGA:
+      BaseTemperature: 3
+      TemperatureExcursion: 0.6
+    OLD_GROWTH_SPRUCE_TAIGA:
+      BaseTemperature: 2
+      TemperatureExcursion: 0.6
+
+    # SPECIAL
+    MUSHROOM_FIELDS:
+      BaseTemperature: 16
+      TemperatureExcursion: 0.3
+    PALE_GARDEN:
+      BaseTemperature: 12
+      TemperatureExcursion: 0.4
+    STONY_SHORE:
+      BaseTemperature: 17
+      TemperatureExcursion: 0.5
+    OLD_GROWTH_BIRCH_FOREST:
+      BaseTemperature: 15
+      TemperatureExcursion: 0.6
+
+    # MOUNTAIN
+    WINDSWEPT_HILLS:
+      BaseTemperature: 16
+      TemperatureExcursion: 0.6
+    WINDSWEPT_FOREST:
+      BaseTemperature: 15
+      TemperatureExcursion: 0.6
+    WINDSWEPT_GRAVELLY_HILLS:
+      BaseTemperature: 14
+      TemperatureExcursion: 0.7
+    STONY_PEAKS:
+      BaseTemperature: 12
+      TemperatureExcursion: 0.8
+
+    # HUMID / WATER
+    SWAMP:
+      BaseTemperature: 22
+      TemperatureExcursion: 0.5
+    RIVER:
+      BaseTemperature: 20
+      TemperatureExcursion: 0.4
+    BEACH:
+      BaseTemperature: 24
+      TemperatureExcursion: 0.5
+    SNOWY_BEACH:
+      BaseTemperature: 0
+      TemperatureExcursion: 0.5
+    OCEAN:
+      BaseTemperature: 19
+      TemperatureExcursion: 0.3
+    COLD_OCEAN:
+      BaseTemperature: 5
+      TemperatureExcursion: 0.3
+    FROZEN_OCEAN:
+      BaseTemperature: -10
+      TemperatureExcursion: 0.2
+    WARM_OCEAN:
+      BaseTemperature: 25
+      TemperatureExcursion: 0.3
+    LUKEWARM_OCEAN:
+      BaseTemperature: 22
+      TemperatureExcursion: 0.3
+    DEEP_OCEAN:
+      BaseTemperature: 15
+      TemperatureExcursion: 0.2
+    DEEP_COLD_OCEAN:
+      BaseTemperature: 2
+      TemperatureExcursion: 0.2
+    DEEP_FROZEN_OCEAN:
+      BaseTemperature: -12
+      TemperatureExcursion: 0.2
+    DEEP_LUKEWARM_OCEAN:
+      BaseTemperature: 20
+      TemperatureExcursion: 0.2
+
+    # CAVES
+    DRIPSTONE_CAVES:
+      BaseTemperature: 16
+      TemperatureExcursion: 0
+    LUSH_CAVES:
+      BaseTemperature: 18
+      TemperatureExcursion: 0
+    DEEP_DARK:
+      BaseTemperature: 14
+      TemperatureExcursion: 0
+
+    # NETHER / END
+    NETHER_WASTES:
+      BaseTemperature: 45
+      TemperatureExcursion: 0
+    SOUL_SAND_VALLEY:
+      BaseTemperature: 38
+      TemperatureExcursion: 0
+    CRIMSON_FOREST:
+      BaseTemperature: 42
+      TemperatureExcursion: 0
+    WARPED_FOREST:
+      BaseTemperature: 40
+      TemperatureExcursion: 0
+    BASALT_DELTAS:
+      BaseTemperature: 50
+      TemperatureExcursion: 0
+    THE_END:
+      BaseTemperature: -5
+      TemperatureExcursion: 0
+    END_HIGHLANDS:
+      BaseTemperature: -8
+      TemperatureExcursion: 0
+    END_MIDLANDS:
+      BaseTemperature: -6
+      TemperatureExcursion: 0
+    SMALL_END_ISLANDS:
+      BaseTemperature: -10
+      TemperatureExcursion: 0
+    END_BARRENS:
+      BaseTemperature: -12
+      TemperatureExcursion: 0
+    THE_VOID:
+      BaseTemperature: -20
+      TemperatureExcursion: 0
+
+
+  # =========================
+  # NEARBY BLOCKS
+  # =========================
+  Blocks:
+    LAVA: 20
+    MAGMA_BLOCK: 12
+    FIRE: 15
+    CAMPFIRE: 10
+    TORCH: 4
+    SOUL_TORCH: 2
+    SOUL_FIRE: 5
+
+    ICE: -6
+    PACKED_ICE: -8
+    BLUE_ICE: -12
+    SNOW: -2
+    POWDER_SNOW: -6
+
+    WATER: -1
+    CAULDRON: -1
+
+  # =========================
+  # WEATHER
+  # =========================
+  Weather:
+    RAIN: -5
+    THUNDER: -10
+
+  # =========================
+  # HEIGHT
+  # =========================
+  Height:
+    -30:
+      condition: "below"
+      difference: 15
+    0:
+      condition: "below"
+      difference: 10
+    30:
+      condition: "below"
+      difference: 8
+    60:
+      condition: "below"
+      difference: 3
+    80:
+      condition: "above"
+      difference: -3
+    100:
+      condition: "above"
+      difference: -8
+    130:
+      condition: "above"
+      difference: -10
+    160:
+      condition: "above"
+      difference: -15
