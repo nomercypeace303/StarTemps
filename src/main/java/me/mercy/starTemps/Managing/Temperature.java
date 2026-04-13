@@ -8,6 +8,10 @@ public class Temperature {
         this.degrees = 15;
     }
 
+    public Temperature(int temp){
+        this.degrees = temp;
+    }
+
     public int get() {
         return degrees;
     }

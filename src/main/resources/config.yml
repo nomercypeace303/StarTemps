@@ -17,6 +17,7 @@ Settings:
   BlockNearbyRadius: 2
   # Maximum and minimum temperature
   MaxTemp: 60
+  BaseTemp: 15
   MinTemp: -30
   # When negative effects start applying
   MaxTempEffect: 35
@@ -79,8 +80,8 @@ TempInfluencers:
 
     # HOT
     DESERT:
-      BaseTemperature: 35
-      TemperatureExcursion: 1.0
+      BaseTemperature: 45
+      TemperatureExcursion: 0.6
     SAVANNA:
       BaseTemperature: 30
       TemperatureExcursion: 0.8
